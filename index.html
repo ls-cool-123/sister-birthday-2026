@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>拾光志 · 姐姐生日快乐 (2026.11.30)</title>
+  <meta name="description" content="致最亲爱的姐姐：2026年11月30日生日限定影集，愿你永远明媚自由，眼里有光，岁岁欢愉。">
+  <meta property="og:title" content="拾光志 · 姐姐生日快乐">
+  <meta property="og:description" content="七帧光影，一册岁序。祝姐姐 2026 生日快乐，自在如风，明媚如常。">
+  <meta property="og:image" content="./images/plate-01-breeze.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7F4EE">
+
+  <!-- Non-blocking editorial fonts with resilient native serif fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap"
+    >
+  </noscript>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231C1B19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F7F4EE' font-family='Georgia,serif' font-size='30'%3E%E5%B2%81%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Subtle fine-paper tactile grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Full-screen celebration particle canvas (triggered on candle wish) -->
+  <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Archival Masthead -->
+  <header class="masthead" id="top">
+    <div class="masthead-inner">
+      <a href="#top" class="masthead-issue" aria-label="回到顶部">
+        <span class="mono-meta">NO. 2026 · XI.XXX</span>
+      </a>
+      <div class="masthead-title">拾光志 <span>THE BIRTHDAY EDITION</span></div>
+      <nav class="masthead-nav" aria-label="页面导航">
+        <a href="#preface">序言</a>
+        <a href="#gallery">光影</a>
+        <a href="#nocturne">星夜</a>
+        <a href="#wish">许愿</a>
+        <button type="button" id="musicToggle" class="audio-btn" aria-pressed="false" title="播放或暂停八音盒旋律">
+          <span class="audio-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="audio-label">八音盒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         COVER SPREAD — ASYMMETRIC EDITORIAL HERO
+         ========================================================= -->
+    <section class="cover" aria-label="封面">
+      <div class="cover-grid">
+        <div class="cover-editorial">
+          <div class="cover-dateline">
+            <span class="mono-meta">SPECIAL MONOGRAPH</span>
+            <span class="rule-short" aria-hidden="true"></span>
+            <span class="mono-meta">2026 / 11 / 30</span>
+          </div>
+
+          <p class="cover-kicker">Happy Birthday, Dearest Sister</p>
+
+          <h1 class="cover-headline">
+            <span class="line">岁序更新，</span>
+            <span class="line">愿你永远</span>
+            <span class="line accent-ink">明媚而自由。</span>
+          </h1>
+
+          <p class="cover-lead">
+            把过去一年里最心动的七帧瞬间装订成册。没有浮夸的装饰，只想用这本属于你的光影小志，祝我最爱的姐姐生日快乐。
+          </p>
+
+          <div class="cover-actions">
+            <a href="#preface" class="editorial-link primary">
+              <span>翻开这册光影</span>
+              <span class="arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="#wish" class="editorial-link secondary">
+              <span>点亮 2026 的烛光</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="cover-colophon-mini">
+            <div>
+              <span class="mono-meta label">EDITION</span>
+              <span class="val">七帧精选 · 私人典藏</span>
+            </div>
+            <div>
+              <span class="mono-meta label">DEDICATION</span>
+              <span class="val">致姐姐 · 2026 冬月</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="cover-visual">
+          <div class="frame-outer">
+            <button
+              type="button"
+              class="photo-trigger cover-photo-wrap"
+              data-plate="0"
+              aria-label="放大查看第一幅照片：风起湖畔"
+            >
+              <img
+                src="./images/plate-01-breeze.jpg"
+                alt="蔚蓝天幕与青山湖水前，淡蓝轻纱随风扬起的侧影"
+                width="1440"
+                height="1902"
+                fetchpriority="high"
+              >
+            </button>
+          </div>
+          <figcaption class="plate-caption">
+            <span class="mono-meta">PLATE 01 / 07</span>
+            <span class="caption-title">风起湖畔 · Chasing the Breeze</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 01 — PREFACE LETTER + ARCHITECTURAL LANDSCAPE
+         ========================================================= -->
+    <section class="chapter preface" id="preface" aria-labelledby="preface-heading">
+      <div class="container">
+        <div class="section-header-rule">
+          <span class="mono-meta">CHAPTER 01</span>
+          <span class="mono-meta">序言与祝颂</span>
+        </div>
+
+        <div class="preface-layout">
+          <aside class="preface-aside reveal">
+            <div class="chapter-numeral" aria-hidden="true">01</div>
+            <h2 id="preface-heading" class="section-title">写给姐姐的<br>生日小记</h2>
+            <p class="mono-meta aside-date">NOV 30, 2026</p>
+            <div class="vertical-seal" aria-hidden="true">岁岁常欢愉</div>
+          </aside>
+
+          <article class="preface-letter reveal">
+            <p class="drop-cap">
+              姐姐，生日快乐。翻看相册的时候才发现，你镜头里的每一次停留，都带着一种让人忍不住放慢呼吸的松弛感——山湖边被风吹起的轻纱、石阶上不慌不忙的回眸、暮色湖水旁安静的侧脸，还有暖灯下温柔笑着的模样。
+            </p>
+            <p>
+              长大以后，我们各自奔赴忙碌的日子，很少把那些郑重的话直接说出口。但其实一直都很庆幸，生命里有你这样一位姐姐：既能把生活过得舒展有质感，也能在平凡日常里保持自己的热忱与锋芒。
+            </p>
+
+            <blockquote class="editorial-quote">
+              <p>“有些光芒不需要刻意喧哗，只是站在风里、光里，就足以让人心动。”</p>
+            </blockquote>
+
+            <p>
+              新的一岁，不祝你成为谁期待的样子，只愿你始终忠于自己的节奏——想出发时就有好天气，想停歇时就有柔软的灯火。愿你被世界温柔相待，也永远拥有随时出发的底气与自由。
+            </p>
+          </article>
+        </div>
+
+        <!-- Asymmetric Full-Proportion 3:2 Architectural Landscape Feature -->
+        <figure class="spread-landscape reveal">
+          <div class="landscape-inner">
+            <button
+              type="button"
+              class="photo-trigger landscape-frame"
+              data-plate="1"
+              aria-label="放大查看第二幅照片：拾级而上"
+            >
+              <img
+                src="./images/plate-02-steps.jpg"
+                alt="浅色麻质马甲配白衬衫，立于层叠灰石阶前的安静回眸"
+                width="1920"
+                height="1280"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="plate-caption spread-caption">
+              <div class="caption-left">
+                <span class="mono-meta">PLATE 02 / 07</span>
+                <span class="caption-title">拾级而上 · Stillness in Motion</span>
+              </div>
+              <p class="caption-note">喧闹之外，自带清风与分寸。愿你永远保持这份从容笃定。</p>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 02 — EDITORIAL PHOTOBOOK SPREADS
+         ========================================================= -->
+    <section class="chapter gallery" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header-rule">
+          <span class="mono-meta">CHAPTER 02</span>
+          <span class="mono-meta">七帧光影 · 点击图片可全屏细赏</span>
+        </div>
+
+        <div class="gallery-intro reveal">
+          <h2 id="gallery-heading" class="display-serif">
+            <em>Frames of Light</em>
+            <span>四季与风，皆为你停驻</span>
+          </h2>
+        </div>
+
+        <!-- SPREAD A: 1:1 Twilight Lake Horizon (Asymmetric 7:5) -->
+        <div class="spread spread-horizon reveal">
+          <figure class="spread-figure">
+            <button
+              type="button"
+              class="photo-trigger square-frame"
+              data-plate="2"
+              aria-label="放大查看第三幅照片：暮色湖光"
+            >
+              <img
+                src="./images/plate-03-lake.jpg"
+                alt="蓝调暮色湖畔，白上衣与暖黄长裙映衬远山湖影"
+                width="1440"
+                height="1440"
+                loading="lazy"
+              >
+            </button>
+          </figure>
+          <div class="spread-text">
+            <span class="mono-meta plate-tag">PLATE 03 / 07 · HORIZON</span>
+            <h3 class="spread-heading">暮色湖光</h3>
+            <p class="spread-en">Golden Hour by the Water</p>
+            <div class="hairline" aria-hidden="true"></div>
+            <p class="spread-body">
+              天色将晚未晚的时候，湖面揉碎了云影与微光。你望向远山的轮廓安静又明亮，像把整个夏末的温柔都收进了眼底。
+            </p>
+            <p class="spread-wish">愿新岁心境开阔，所见皆是好风景。</p>
+          </div>
+        </div>
+
+        <!-- SPREAD B: Staggered Editorial Diptych (Courtyard 3:4 + Skyline 0.58) -->
+        <div class="spread spread-diptych">
+          <figure class="diptych-left reveal">
+            <button
+              type="button"
+              class="photo-trigger portrait-34"
+              data-plate="3"
+              aria-label="放大查看第四幅照片：绿荫慢茶"
+            >
+              <img
+                src="./images/plate-04-courtyard.jpg"
+                alt="翠绿芭蕉叶与木格栅庭院咖啡馆，黑色波点连衣裙的午后微笑"
+                width="1440"
+                height="1920"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="plate-caption stacked">
+              <span class="mono-meta">PLATE 04 / 07</span>
+              <span class="caption-title">绿荫慢茶 · Courtyard Afternoon</span>
+              <span class="caption-sub">芭蕉叶影、木质窗格与波点裙摆，把寻常午后过成胶片里的慢时光。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="diptych-right reveal">
+            <button
+              type="button"
+              class="photo-trigger portrait-tall"
+              data-plate="4"
+              aria-label="放大查看第五幅照片：云端掠影"
+            >
+              <img
+                src="./images/plate-05-skyline.jpg"
+                alt="高空落地窗前，孔雀蓝上衣与液态银色缎面长裙俯瞰城市天际线"
+                width="864"
+                height="1496"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="plate-caption stacked">
+              <span class="mono-meta">PLATE 05 / 07</span>
+              <span class="caption-title">云端掠影 · Above the Skyline</span>
+              <span class="caption-sub">流光银缎与一抹孔雀蓝，立于城市云端，利落、灵动，又自带锋芒。</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- SPREAD C: Intimate Warmth Feature (Rose Knit & Fairy Bulb) -->
+        <div class="spread spread-warmth reveal">
+          <div class="warmth-note">
+            <span class="mono-meta plate-tag">PLATE 06 / 07 · WARMTH</span>
+            <h3 class="spread-heading">暖灯与温柔</h3>
+            <p class="spread-en">Rose Knit &amp; Fairy Glow</p>
+            <div class="hairline" aria-hidden="true"></div>
+            <p class="spread-body">
+              窗外夜色微凉，屋里一盏细碎的暖黄灯泡亮起，玫粉毛衣衬得眼神格外清亮。最动人的往往不是盛大仪式，而是这样被温柔包围的寻常一刻。
+            </p>
+            <p class="spread-wish">愿你的每一个夜晚，都有灯火可亲，好梦常伴。</p>
+          </div>
+          <figure class="warmth-figure">
+            <button
+              type="button"
+              class="photo-trigger portrait-34"
+              data-plate="5"
+              aria-label="放大查看第六幅照片：暖灯与温柔"
+            >
+              <img
+                src="./images/plate-06-warmth.jpg"
+                alt="暖黄小灯与窗帘前，身穿玫粉色毛衣双手交握的温暖人像"
+                width="1080"
+                height="1440"
+                loading="lazy"
+              >
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 03 — NOCTURNAL INTERLUDE (2025 → 2026) & CANDLE RITUAL
+         ========================================================= -->
+    <section class="nocturne" id="nocturne" aria-labelledby="nocturne-heading">
+      <canvas id="starfieldCanvas" class="starfield-canvas" aria-hidden="true"></canvas>
+
+      <div class="container nocturne-content">
+        <div class="section-header-rule dark">
+          <span class="mono-meta">CHAPTER 03 · NOCTURNE</span>
+          <span class="mono-meta">2025 ⟶ 2026 星光续章</span>
+        </div>
+
+        <div class="nocturne-grid">
+          <figure class="nocturne-figure reveal">
+            <button
+              type="button"
+              class="photo-trigger portrait-starlight"
+              data-plate="6"
+              aria-label="放大查看第七幅照片：2025年生日夜"
+            >
+              <img
+                src="./images/plate-07-starlight-2025.jpg"
+                alt="2025年生日夜，满天花板星光灯与城市夜景下的温柔人像"
+                width="1080"
+                height="1781"
+                loading="lazy"
+              >
+            </button>
+            <figcaption class="plate-caption dark">
+              <span class="mono-meta">PLATE 07 / 07 · ARCHIVE</span>
+              <span class="caption-title">2025 生日夜 · Beneath the Starlight</span>
+            </figcaption>
+          </figure>
+
+          <div class="nocturne-story reveal">
+            <div class="year-bridge" aria-label="从2025到2026">
+              <span class="year">2025</span>
+              <span class="year-line" aria-hidden="true"></span>
+              <span class="year active">2026</span>
+            </div>
+
+            <h2 id="nocturne-heading" class="nocturne-heading">
+              从去年的满室星光，<br>
+              走到今年的新岁序章。
+            </h2>
+
+            <p class="nocturne-body">
+              这张照片停留在 2025 年的生日夜——头顶是细碎闪烁的星光，窗外是整座城市的灯火。转眼又是一年冬月三十，那些走过的路、遇见的风景，都悄悄沉淀成了今天更从容的你。
+            </p>
+            <p class="nocturne-body">
+              现在，把 2026 年的第一束烛光点亮给你。
+            </p>
+
+            <!-- Interactive Birthday Candle Ritual -->
+            <div class="wish-ritual" id="wish">
+              <div class="ritual-header">
+                <span class="mono-meta">MAKE A WISH · 2026.11.30</span>
+              </div>
+
+              <div class="candle-stage" id="candleStage" data-state="lit">
+                <button
+                  type="button"
+                  id="candleButton"
+                  class="candle-btn"
+                  aria-label="点击吹灭2026生日蜡烛并许愿"
+                >
+                  <svg class="candle-svg" viewBox="0 0 160 220" width="160" height="220" role="img" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.7"/>
+                        <stop offset="45%" stop-color="#D99B4E" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#D99B4E" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="flameOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FFF6D6"/>
+                        <stop offset="48%" stop-color="#F2B857"/>
+                        <stop offset="100%" stop-color="#C96A2B"/>
+                      </linearGradient>
+                      <linearGradient id="waxBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#E7DFD1"/>
+                        <stop offset="38%" stop-color="#FBF8F1"/>
+                        <stop offset="78%" stop-color="#E4DAC8"/>
+                        <stop offset="100%" stop-color="#CFC3AE"/>
+                      </linearGradient>
+                      <linearGradient id="holderGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8C6D3F"/>
+                        <stop offset="45%" stop-color="#DFC08A"/>
+                        <stop offset="100%" stop-color="#7B5E34"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Soft ambient glow -->
+                    <circle class="flame-halo" cx="80" cy="52" r="46" fill="url(#flameHalo)"/>
+
+                    <!-- Smoke wisp (shown after blowing out) -->
+                    <g class="smoke-group" fill="none" stroke="#E5DEC9" stroke-linecap="round">
+                      <path class="smoke-path smoke-1" d="M80 78 C74 64, 88 52, 78 36 C71 25, 84 16, 80 6" stroke-width="1.5"/>
+                      <path class="smoke-path smoke-2" d="M80 78 C86 62, 73 50, 84 34 C90 24, 77 14, 83 4" stroke-width="1"/>
+                    </g>
+
+                    <!-- Candle flame -->
+                    <g class="flame-group">
+                      <path class="flame-outer" d="M80 24 C89 40, 93 53, 88 64 C85 70, 75 70, 72 64 C67 53, 71 40, 80 24 Z" fill="url(#flameOuter)"/>
+                      <path class="flame-inner" d="M80 41 C84 49, 86 56, 83 62 C81.5 65, 78.5 65, 77 62 C74 56, 76 49, 80 41 Z" fill="#FFFDF5"/>
+                    </g>
+
+                    <!-- Wick -->
+                    <path d="M80 67 L80 81" stroke="#3B352D" stroke-width="1.8" stroke-linecap="round"/>
+
+                    <!-- Slim architectural champagne taper candle -->
+                    <ellipse cx="80" cy="82" rx="14" ry="3.8" fill="#EFE8DA"/>
+                    <path d="M66 82 L66 184 Q80 189 94 184 L94 82 Q80 86 66 82 Z" fill="url(#waxBody)"/>
+                    <!-- Subtle wax drip -->
+                    <path d="M71 84 C71 96, 74 103, 73 111 C72.5 114, 75.5 114, 76 110 C76.5 103, 76 94, 77 85" fill="#F9F5EC" opacity="0.88"/>
+
+                    <!-- Minimalist brass saucer -->
+                    <path d="M44 188 Q80 198 116 188 L110 196 Q80 204 50 196 Z" fill="url(#holderGold)"/>
+                    <ellipse cx="80" cy="188" rx="36" ry="5" fill="none" stroke="#E4C892" stroke-width="0.9" opacity="0.7"/>
+                  </svg>
+                </button>
+
+                <p class="ritual-prompt" id="ritualPrompt">
+                  闭上眼默念一个心愿，轻触烛火将它吹灭
+                </p>
+
+                <div class="ritual-controls">
+                  <button type="button" id="blowBtn" class="ritual-btn primary">
+                    吹灭蜡烛，许下 2026 心愿
+                  </button>
+                  <button type="button" id="relightBtn" class="ritual-btn ghost" hidden>
+                    再点亮一次烛光
+                  </button>
+                </div>
+              </div>
+
+              <!-- Revealed Blessing Seal after blowing out candle -->
+              <div class="blessing-reveal" id="blessingReveal" hidden>
+                <div class="blessing-seal-head">
+                  <span class="mono-meta">WISH SEALED · 2026.11.30</span>
+                  <h3>生日快乐，我最爱的姐姐</h3>
+                </div>
+                <ul class="blessing-list">
+                  <li><span>一愿</span>平安顺遂，四季安康，三餐温暖</li>
+                  <li><span>二愿</span>眼中有光，脚下有风，自在生长</li>
+                  <li><span>三愿</span>所念皆成，所得皆喜，不负热爱</li>
+                  <li><span>四愿</span>永远快乐，不止今天，岁岁如此</li>
+                </ul>
+
+                <!-- Private local-only keepsake wish box -->
+                <form class="wish-keeper" id="wishForm">
+                  <label for="wishInput" class="mono-meta wish-label">
+                    写下你的 2026 心愿便签（仅保存在你的设备里）
+                  </label>
+                  <div class="wish-input-row">
+                    <input
+                      type="text"
+                      id="wishInput"
+                      maxlength="80"
+                      placeholder="比如：今年要去看看海，要每天都开心…"
+                      autocomplete="off"
+                    >
+                    <button type="submit" class="wish-save-btn">封存</button>
+                  </div>
+                  <p class="wish-saved-msg" id="wishSavedMsg" aria-live="polite"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       COLOPHON FOOTER + 7-PLATE MINI FILMSTRIP INDEX
+       ========================================================= -->
+  <footer class="colophon">
+    <div class="container">
+      <div class="filmstrip-head">
+        <span class="mono-meta">INDEX · SEVEN PLATES</span>
+        <span class="mono-meta">CLICK ANY FRAME TO VIEW</span>
+      </div>
+
+      <div class="filmstrip" role="list" aria-label="七帧照片索引">
+        <button type="button" class="film-thumb" data-plate="0" role="listitem" aria-label="查看图01 风起湖畔">
+          <img src="./images/plate-01-breeze.jpg" alt="图01 风起湖畔" loading="lazy">
+          <span class="mono-meta">01</span>
+        </button>
+        <button type="button" class="film-thumb" data-plate="1" role="listitem" aria-label="查看图02 拾级而上">
+          <img src="./images/plate-02-steps.jpg" alt="图02 拾级而上" loading="lazy">
+          <span class="mono-meta">02</span>
+        </button>
+        <button type="button" class="film-thumb" data-plate="2" role="listitem" aria-label="查看图03 暮色湖光">
+          <img src="./images/plate-03-lake.jpg" alt="图03 暮色湖光" loading="lazy">
+          <span class="mono-meta">03</span>
+        </button>
+        <button type="button" class="film-thumb" data-plate="3" role="listitem" aria-label="查看图04 绿荫慢茶">
+          <img src="./images/plate-04-courtyard.jpg" alt="图04 绿荫慢茶" loading="lazy">
+          <span class="mono-meta">04</span>
+        </button>
+        <button type="button" class="film-thumb" data-plate="4" role="listitem" aria-label="查看图05 云端掠影">
+          <img src="./images/plate-05-skyline.jpg" alt="图05 云端掠影" loading="lazy">
+          <span class="mono-meta">05</span>
+        </button>
+        <button type="button" class="film-thumb" data-plate="5" role="listitem" aria-label="查看图06 暖灯与温柔">
+          <img src="./images/plate-06-warmth.jpg" alt="图06 暖灯与温柔" loading="lazy">
+          <span class="mono-meta">06</span>
+        </button>
+        <button type="button" class="film-thumb" data-plate="6" role="listitem" aria-label="查看图07 2025生日夜">
+          <img src="./images/plate-07-starlight-2025.jpg" alt="图07 2025生日夜" loading="lazy">
+          <span class="mono-meta">07</span>
+        </button>
+      </div>
+
+      <div class="colophon-bottom">
+        <div class="colophon-sign">
+          <p class="sign-zh">生日快乐，姐姐。</p>
+          <p class="sign-en">Happy Birthday · Forever Grateful to Have You</p>
+        </div>
+        <div class="colophon-meta">
+          <span class="mono-meta">PUBLISHED ON 2026.11.30</span>
+          <a href="#top" class="back-top mono-meta">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ARCHIVAL LIGHTBOX MODAL
+       ========================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片全屏浏览" hidden>
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <span class="mono-meta" id="lightboxCounter">PLATE 01 / 07</span>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图">
+          关闭 ✕
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="上一张">←</button>
+        <figure class="lightbox-figure">
+          <img id="lightboxImg" src="" alt="">
+          <figcaption class="lightbox-caption">
+            <strong id="lightboxTitle"></strong>
+            <span id="lightboxDesc"></span>
+          </figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="下一张">→</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

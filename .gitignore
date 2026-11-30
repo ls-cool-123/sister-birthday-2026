@@ -1,0 +1,6 @@
+# Keep original local desktop photos out of git (web copies live in images/)
+/*.jpg
+/*.jpeg
+/*.png
+.DS_Store
+Thumbs.db
